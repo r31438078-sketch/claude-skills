@@ -16,9 +16,31 @@ Agent skills for Claude Code, stored in `.claude/skills/`.
 | `style-sampling` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/style-sampling) (Apache-2.0, commit `78a0dea`) | New episodes in one of five proven explainer styles. |
 | `agent-wrapped` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/community/agent-wrapped) (Apache-2.0, commit `78a0dea`) | Optional community skill: a personal Wrapped video from local agent history. |
 | `agent-browser` | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser) (Apache-2.0, commit `04a1760`) | Browser automation through the `agent-browser` CLI. Needs `npm i -g agent-browser`. |
+| `find-docs` | [upstash/context7](https://github.com/upstash/context7/tree/main/skills/find-docs) (MIT, commit `4045419`) | Current docs and code examples for almost any library, through the Context7 CLI (`npx ctx7`). |
+| `source-driven-development` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/main/skills/source-driven-development) (MIT, commit `6d9652e`) | Checks the official docs before writing framework code, and cites them. |
+| `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn) (MIT, commit `b37b8de`) | Adds, customizes and fixes shadcn/ui components. Runs `npx shadcn@latest info --json` when it loads. |
+| `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng) (MIT, commit `82d613b`) | UI polish and animation details from Emil Kowalski. |
+| `algorithmic-art` | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/algorithmic-art) (Apache-2.0, commit `c82f95b`) | Generative art with p5.js. |
+| `canvas-design` | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/canvas-design) (Apache-2.0, commit `c82f95b`) | Posters and visual art as PNG or PDF. Its fonts are under the SIL Open Font License. |
+| `slack-gif-creator` | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator) (Apache-2.0, commit `c82f95b`) | Animated GIFs sized for Slack. Needs Pillow. |
+| `mcp-builder` | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/mcp-builder) (Apache-2.0, commit `c82f95b`) | Guide to building MCP servers. |
+| `grill-me` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) (MIT, commit `6634aff`) | `/grill-me` asks you hard questions about a plan to sharpen it. Uses `grilling`. |
+| `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) (MIT, commit `6634aff`) | The questioning method behind `/grill-me`. |
+| `handoff` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) (MIT, commit `6634aff`) | `/handoff` writes a summary so a new session can pick up the work. |
 
 Skills in `.claude/skills/` load automatically in Claude Code sessions opened in this repository.
 To use one in every project, copy its folder to `~/.claude/skills/`.
 
 `agent-browser` is a pointer to the `agent-browser` CLI and needs it installed. To use a browser that is
 already installed instead of the one `agent-browser install` downloads, set `AGENT_BROWSER_EXECUTABLE_PATH`.
+
+`find-docs` works without an account, but its free monthly quota is shared and can run out. A free API key from
+[context7.com/dashboard](https://context7.com/dashboard) lifts the limit.
+
+Not copied here because their repos have no license file; get them from upstream:
+`ast-grep` ([ast-grep/agent-skill](https://github.com/ast-grep/agent-skill), needs `npm i -g @ast-grep/cli`), and
+`web-design-guidelines`, `vercel-composition-patterns` and `vercel-react-view-transitions`
+([vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)).
+
+`opensrc` ([vercel-labs/opensrc](https://github.com/vercel-labs/opensrc)) is left out: its CLI trusts only its own
+built-in certificates, so it can't download through the HTTPS proxy in Claude Code cloud sessions.
