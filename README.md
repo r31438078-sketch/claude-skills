@@ -15,6 +15,10 @@ Agent skills for Claude Code, stored in `.claude/skills/`.
 | `slideshow` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/slideshow) (Apache-2.0, commit `78a0dea`) | Live HyperFrames slideshows with presenter mode. |
 | `style-sampling` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/style-sampling) (Apache-2.0, commit `78a0dea`) | New episodes in one of five proven explainer styles. |
 | `agent-wrapped` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/community/agent-wrapped) (Apache-2.0, commit `78a0dea`) | Optional community skill: a personal Wrapped video from local agent history. |
+| `agent-browser` | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser) (Apache-2.0, commit `04a1760`) | Browser automation through the `agent-browser` CLI. Needs `npm i -g agent-browser`. |
 
 Skills in `.claude/skills/` load automatically in Claude Code sessions opened in this repository.
 To use one in every project, copy its folder to `~/.claude/skills/`.
+
+`agent-browser` is a pointer to the `agent-browser` CLI and needs it installed. To use a browser that is
+already installed instead of the one `agent-browser install` downloads, set `AGENT_BROWSER_EXECUTABLE_PATH`.
