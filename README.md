@@ -80,6 +80,21 @@ Agent skills for Claude Code, stored in `.claude/skills/`.
 | `video-understand` | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage/tree/main/.claude/skills/video-understand) (AGPL-3.0, commit `4daa056`) | Works out what a video contains, locally: key frames with FFmpeg and speech with Whisper. |
 | `video-toolkit` | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage/tree/main/.claude/skills/video_toolkit) (AGPL-3.0, commit `4daa056`) | Videos made with claude-code-video-toolkit: voiceovers, images, music and Remotion. Uses Modal or RunPod GPUs. |
 | `visual-style` | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage/tree/main/.claude/skills/visual-style) (AGPL-3.0, commit `4daa056`) | Creates, extracts and applies portable `visual-style.md` design systems. |
+| `caveman` | [juliusbrussee/caveman](https://github.com/juliusbrussee/caveman/tree/main/skills/caveman) (Apache-2.0, older parts MIT; commit `c5fea1e`) | Terse replies that keep every technical fact: answer first, no filler, fewer output tokens. Starts with `/caveman` or "be brief", stops with "normal mode". |
+| `ultracave` | [juliusbrussee/caveman](https://github.com/juliusbrussee/caveman/tree/main/skills/ultracave) (Apache-2.0, older parts MIT; commit `c5fea1e`) | `/ultracave`: caveman at maximum compression. Runs only when you type it. |
+| `gsap-core` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills/tree/main/skills/gsap-core) (MIT, commit `aed9cfd`) | Official GSAP skill: tweens, easing, stagger, and responsive or reduced-motion animation. |
+| `gsap-timeline` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills/tree/main/skills/gsap-timeline) (MIT, commit `aed9cfd`) | Official GSAP skill: timelines, sequencing and playback. |
+| `gsap-plugins` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills/tree/main/skills/gsap-plugins) (MIT, commit `aed9cfd`) | Official GSAP skill: plugins such as Flip, Draggable, SplitText, ScrollSmoother, the SVG plugins and CustomEase. |
+| `gsap-performance` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills/tree/main/skills/gsap-performance) (MIT, commit `aed9cfd`) | Official GSAP skill: smooth animation with transforms, batching and no layout thrashing. |
+| `gsap-react` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills/tree/main/skills/gsap-react) (MIT, commit `aed9cfd`) | Official GSAP skill: GSAP in React and Next.js with `useGSAP`, refs and cleanup. |
+| `gsap-scrolltrigger` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills/tree/main/skills/gsap-scrolltrigger) (MIT, commit `aed9cfd`) | Official GSAP skill: scroll-linked animation, pinning, scrub and parallax. |
+| `socratic-tutor` | [janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) (MIT, commit `45a7e47`) | Teaches a topic to mastery when you ask to be taught or quizzed: a placement check, a skill map, spaced review and a final test. |
+| `nbme-item-writing` | [ovij/nbme-item-writing](https://github.com/ovij/nbme-item-writing) (MIT, commit `2251b1b`) | Writes and reviews board-style multiple-choice questions against the NBME item-writing flaws. Its script flags flaws for a person to check. |
+| `context-engineering` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/main/skills/context-engineering) (MIT, commit `6d9652e`) | Sets up the context an agent works from (rules files, specs, the right source files) and manages the context budget. |
+| `youtube-research` | Written for this repo | Searches YouTube for videos that help with the task, checks them and reports the best with links. Search is free; paid transcript tools only after you say yes. |
+| `skill-autopilot` | Written for this repo | Finds, vets and installs a skill when a task needs one: skills.sh search, its security audits, and a read of every file. Asks before anything risky or permanent. |
+| `medical-learning-app` | Written for this repo | Builds medical learning apps: cited lessons, board-style questions, spaced-repetition cards, licensed illustrations, algorithm flowcharts and video lessons, behind a clinician review step. |
+| `video-render-quality` | Written for this repo | Best-quality video renders: engine choice, delivery export settings, loudness normalisation, and a script that checks the final file. |
 
 Skills in `.claude/skills/` load automatically in Claude Code sessions opened in this repository.
 To use one in every project, copy its folder to `~/.claude/skills/`.
@@ -102,6 +117,14 @@ LICENSE.txt. Eight declare MIT in their SKILL.md. `manimgl-best-practices` is CC
 Many need paid API keys, and seven (`ai-video-gen`, `avatar-video`, `create-video`, `faceswap`, `heygen`,
 `text-to-speech`, `video-translate`) pre-approve the tools of an MCP server named `heygen`. OpenMontage's copies of
 `vercel-composition-patterns` and `web-design-guidelines` aren't included: they duplicate Vercel's (see below).
+
+`caveman` and `ultracave` carry caveman's LICENSE (Apache-2.0) and NOTICE, and its LICENSE-MIT, which covers parts
+written before caveman 3.0.0. `gsap-scrolltrigger` has a typo in one example: `Max.max` should be `Math.max`.
+
+`youtube-research`, `skill-autopilot`, `medical-learning-app` and `video-render-quality` were written for this repo and
+have no licence file. `youtube-research` searches with `yt-dlp`, run through `uvx` when it isn't installed.
+`bash plugin/build.sh` packs these four as the `my-skills` plugin, which Claude Code can save to a claude.ai account so
+they load in every session.
 
 Not copied here because their repos have no license file; get them from upstream:
 `ast-grep` ([ast-grep/agent-skill](https://github.com/ast-grep/agent-skill), needs `npm i -g @ast-grep/cli`), and
