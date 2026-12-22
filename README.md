@@ -91,10 +91,17 @@ Agent skills for Claude Code, stored in `.claude/skills/`.
 | `socratic-tutor` | [janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) (MIT, commit `45a7e47`) | Teaches a topic to mastery when you ask to be taught or quizzed: a placement check, a skill map, spaced review and a final test. |
 | `nbme-item-writing` | [ovij/nbme-item-writing](https://github.com/ovij/nbme-item-writing) (MIT, commit `2251b1b`) | Writes and reviews board-style multiple-choice questions against the NBME item-writing flaws. Its script flags flaws for a person to check. |
 | `context-engineering` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/main/skills/context-engineering) (MIT, commit `6d9652e`) | Sets up the context an agent works from (rules files, specs, the right source files) and manages the context budget. |
+| `video-prompting` | [square-zero-labs/video-prompting-skill](https://github.com/square-zero-labs/video-prompting-skill/tree/main/video-prompting) (Apache-2.0, commit `d70bcc8`) | Prompts for video models (MiniMax H3, Seedance 2, 2.5 and 2.6, Veo 3 and 3.1, LTX-2, Wan, Ovi), and character-sheet prompts that keep people consistent across shots. |
+| `academic-pptx` | [Gabberflast/academic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill) (MIT, commit `9f2b703`) | Conference, seminar, thesis, grant and policy talks: a structured argument, action titles, one exhibit per slide, citations, and ending on the conclusions. Works with the `pptx` skill. |
+| `theme-factory` | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/theme-factory) (Apache-2.0, commit `c82f95b`) | Ten ready colour and font themes, or a new one, for slides, documents and web pages. |
+| `internal-comms` | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/internal-comms) (Apache-2.0, commit `c82f95b`) | Status reports, leadership updates, newsletters, FAQs and incident reports in set formats. |
 | `youtube-research` | Written for this repo | Searches YouTube for videos that help with the task, checks them and reports the best with links. Search is free; paid transcript tools only after you say yes. |
 | `skill-autopilot` | Written for this repo | Finds, vets and installs a skill when a task needs one: skills.sh search, its security audits, and a read of every file. Asks before anything risky or permanent. |
 | `medical-learning-app` | Written for this repo | Builds medical learning apps: cited lessons, board-style questions, spaced-repetition cards, licensed illustrations, algorithm flowcharts and video lessons, behind a clinician review step. |
-| `video-render-quality` | Written for this repo | Best-quality video renders: engine choice, delivery export settings, loudness normalisation, and a script that checks the final file. |
+| `video-render-quality` | Written for this repo | Best-quality video renders: engine choice (including Seedance, Veo and MiniMax for photoreal footage), delivery export settings, loudness normalisation, and a script that checks the final file. |
+| `capacity-building-kit` | Written for this repo | Training and capacity-building programmes: needs, objectives, agenda, session plans, methods, slides, facilitator guide, handbook, pre- and post-tests with a scoring script, certificates and the training report. |
+| `presentations-and-reports` | Written for this repo | Decks, reports, concept notes, proposals, policy briefs, SOPs, situation reports and minutes: storyline first, headline titles, sourced charts, and a script that renders every page for checking. |
+| `credit-saver` | Written for this repo | The same or better results for fewer Claude tokens and fewer paid credits: quote first, draft cheaply, free local tools first, reuse, a lean context. |
 
 Skills in `.claude/skills/` load automatically in Claude Code sessions opened in this repository.
 To use one in every project, copy its folder to `~/.claude/skills/`.
@@ -123,8 +130,9 @@ Many need paid API keys, and seven (`ai-video-gen`, `avatar-video`, `create-vide
 `caveman` and `ultracave` carry caveman's LICENSE (Apache-2.0) and NOTICE, and its LICENSE-MIT, which covers parts
 written before caveman 3.0.0. `gsap-scrolltrigger` has a typo in one example: `Max.max` should be `Math.max`.
 
-`youtube-research`, `skill-autopilot`, `medical-learning-app` and `video-render-quality` were written for this repo and
-have no licence file. `youtube-research` searches with `yt-dlp`, run through `uvx` when it isn't installed.
+The seven skills marked "Written for this repo" have no licence file. `youtube-research` searches with `yt-dlp`, run
+through `uvx` when it isn't installed. `capacity-building-kit`'s `prepost.py` draws its chart with matplotlib, and
+`presentations-and-reports`' `render_pages.sh` needs LibreOffice and Poppler's `pdftoppm`.
 The setup script of the Claude Code cloud environment installs them from this repo's `main` branch, so a change pushed
 here reaches every new cloud session. `bash plugin/build.sh` packs them as the `my-skills` plugin for claude.ai; an
 uploaded plugin did not reach cloud sessions when tested, so the setup script is what they rely on.
@@ -133,6 +141,16 @@ Not copied here because their repos have no license file; get them from upstream
 `ast-grep` ([ast-grep/agent-skill](https://github.com/ast-grep/agent-skill), needs `npm i -g @ast-grep/cli`), and
 `web-design-guidelines`, `vercel-composition-patterns` and `vercel-react-view-transitions`
 ([vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)).
+
+`academic-pptx`'s SKILL.md says `license: Proprietary`, a line apparently copied from Anthropic's `pptx` skill; its
+repo's LICENSE and README say MIT. The `pptx` skill of a claude.ai account expects `pptxgenjs`, `react`, `react-dom`,
+`react-icons` and `sharp` installed globally with npm; the setup script installs them.
+
+Also installed by the setup script but not copied here, because they have no licence: `doc-coauthoring`
+([anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring), commit `c82f95b`; unlike the
+other Anthropic skills here it has no LICENSE.txt), and `sd25-pe`, ByteDance's Seedance 2.5 prompt skill, downloaded
+from [BytePlus's skill index](https://arkdocs-en.tos-ap-southeast-1.volces.com/skills/.well-known/agent-skills/index.json)
+(version 0.1.1, checked by its checksum) without its step that updates itself from the internet.
 
 `opensrc` ([vercel-labs/opensrc](https://github.com/vercel-labs/opensrc)) is left out: its CLI trusts only its own
 built-in certificates, so it can't download through the HTTPS proxy in Claude Code cloud sessions.

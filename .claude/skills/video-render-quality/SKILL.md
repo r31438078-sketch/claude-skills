@@ -1,6 +1,6 @@
 ---
 name: video-render-quality
-description: Gets the best final quality out of any video render. Picks the right engine (HyperFrames, Remotion, raea, Manim, ffmpeg), sets delivery export settings, normalises loudness, and checks the file (specs, black or frozen frames, silences, loudness, contact sheet) before calling it done. Use whenever a video is about to be rendered, exported, encoded or delivered, or the user asks for the best, sharpest or professional-quality video.
+description: Gets the best final quality out of any video render. Picks the right engine (HyperFrames, Remotion, raea, Manim, ffmpeg, or a paid generative model such as Seedance, Veo or MiniMax for photoreal footage), sets delivery export settings, normalises loudness, and checks the file (specs, black or frozen frames, silences, loudness, contact sheet) before calling it done. Use whenever a video is about to be rendered, exported, encoded or delivered, or the user asks for the best, sharpest or professional-quality video.
 ---
 
 # Video render quality
@@ -19,9 +19,39 @@ The check script is in `scripts/` next to this file.
 | GPU 3D, cinematic camera moves, particles, shaders | raea (`raea` skill) or three.js |
 | Equations, graphs, physics or physiology curves | Manim (`manimce-best-practices`) |
 | Real footage: cutting, joining, audio, burning in captions | ffmpeg (`ffmpeg`, `video-edit` skills) |
-| AI-generated footage | `ai-video-gen` or a paid generator: quote the cost and wait for a yes |
+| Photoreal or cinematic footage, real-looking people and places (Seedance-like) | A generative model: section 1a |
 
 Mixing is normal: render parts in their best engine, then join them with ffmpeg.
+
+## 1a. Photoreal AI footage
+
+Realistic people, places and camera moves need a generative video model.
+HyperFrames, Remotion and raea cannot draw them, and without a GPU open models
+(LTX, Wan) cannot run here.
+
+1. Model, through vidIQ `vidiq_generate_video` (December 2026; check
+   `vidiq_generation_models_list` for current models and prices):
+   `seedance-2.5` (720p, 4-30 s) or `seedance-2` (up to 1080p, 4-15 s) for
+   Seedance quality; `veo-3.1` (up to 1080p, 4/6/8 s) for photoreal scenes with
+   sound; `minimax-h3` (768p or 2k, 4-15 s), the default; `kling-4.5` (1080p,
+   up to 45 s); `happywan` for one continuous take up to 30 s. `ai-video-gen`
+   covers other paid APIs when the user has their own keys.
+2. Write the prompt before paying: `sd25-pe` for Seedance 2.5, `video-prompting`
+   for the others. Subject, action, setting, camera and lens, light, style and
+   sound; one action per shot.
+3. Keep people and products consistent: make a character sheet or a start frame
+   first (`video-prompting` has character-sheet prompts), get it approved, and
+   pass it as `startFrameUrl` or `ingredients`. Use the user's own photo when
+   they give one.
+4. Quote, then draft cheaply: `quoteOnly: true` for the whole plan, tell the
+   user the total and wait for a yes. Preview one scene, then make the rest.
+   Retake only the shot that needs it (`credit-saver`).
+5. Finish here: join the clips and add titles, captions, voice and music with
+   ffmpeg or HyperFrames, then master and check them with steps 4 and 5.
+
+For medical or procedural teaching, check every generated shot for anatomical
+and procedural accuracy. Where accuracy matters more than realism, use
+diagrams or animation (HyperFrames, Manim) or verified real footage.
 
 ## 2. Decide the format first
 
