@@ -102,6 +102,7 @@ Agent skills for Claude Code, stored in `.claude/skills/`.
 | `capacity-building-kit` | Written for this repo | Training and capacity-building programmes: needs, objectives, agenda, session plans, methods, slides, facilitator guide, handbook, pre- and post-tests with a scoring script, certificates and the training report. |
 | `presentations-and-reports` | Written for this repo | Decks, reports, concept notes, proposals, policy briefs, SOPs, situation reports and minutes: storyline first, headline titles, sourced charts, and a script that renders every page for checking. |
 | `credit-saver` | Written for this repo | The same or better results for fewer Claude tokens and fewer paid credits: quote first, draft cheaply, free local tools first, reuse, a lean context. |
+| `poe-review-reports` | Written for this repo | Formal government-style reports as Word and PDF from one Markdown file (letterhead, contents with page numbers, sourced tables with status colours, signature, annexes), and the workflow for reviews of WHO point-of-entry guidance, from individual reviews to the Head of Office's consolidated report. |
 
 Skills in `.claude/skills/` load automatically in Claude Code sessions opened in this repository.
 To use one in every project, copy its folder to `~/.claude/skills/`.
@@ -130,9 +131,10 @@ Many need paid API keys, and seven (`ai-video-gen`, `avatar-video`, `create-vide
 `caveman` and `ultracave` carry caveman's LICENSE (Apache-2.0) and NOTICE, and its LICENSE-MIT, which covers parts
 written before caveman 3.0.0. `gsap-scrolltrigger` has a typo in one example: `Max.max` should be `Math.max`.
 
-The seven skills marked "Written for this repo" have no licence file. `youtube-research` searches with `yt-dlp`, run
+The eight skills marked "Written for this repo" have no licence file. `youtube-research` searches with `yt-dlp`, run
 through `uvx` when it isn't installed. `capacity-building-kit`'s `prepost.py` draws its chart with matplotlib, and
-`presentations-and-reports`' `render_pages.sh` needs LibreOffice and Poppler's `pdftoppm`.
+`presentations-and-reports`' `render_pages.sh` needs LibreOffice and Poppler's `pdftoppm`. `poe-review-reports` needs Node.js
+with the `docx` package, LibreOffice and Poppler, and `python-pptx` to read decks.
 The setup script of the Claude Code cloud environment installs them from this repo's `main` branch, so a change pushed
 here reaches every new cloud session. `bash plugin/build.sh` packs them as the `my-skills` plugin for claude.ai; an
 uploaded plugin did not reach cloud sessions when tested, so the setup script is what they rely on.

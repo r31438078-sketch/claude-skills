@@ -1,5 +1,5 @@
 {
   "name": "my-skills",
-  "version": "0.2.0",
-  "description": "Skills written for the claude-skills repo: youtube-research, skill-autopilot, medical-learning-app, video-render-quality, capacity-building-kit, presentations-and-reports and credit-saver."
+  "version": "0.3.0",
+  "description": "Skills written for the claude-skills repo: youtube-research, skill-autopilot, medical-learning-app, video-render-quality, capacity-building-kit, presentations-and-reports, credit-saver and poe-review-reports."
 }
