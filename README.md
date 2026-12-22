@@ -21,7 +21,7 @@ Agent skills for Claude Code, stored in `.claude/skills/`.
 | `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn) (MIT, commit `b37b8de`) | Adds, customizes and fixes shadcn/ui components. Runs `npx shadcn@latest info --json` when it loads. |
 | `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng) (MIT, commit `82d613b`) | UI polish and animation details from Emil Kowalski. |
 | `algorithmic-art` | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/algorithmic-art) (Apache-2.0, commit `c82f95b`) | Generative art with p5.js. |
-| `canvas-design` | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/canvas-design) (Apache-2.0, commit `c82f95b`) | Posters and visual art as PNG or PDF. Its fonts are under the SIL Open Font License. |
+| `canvas-design` | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/canvas-design) (Apache-2.0, commit `c82f95b`) | Posters and visual art as PNG or PDF. Its fonts are under the SIL Open Font License; see its THIRD_PARTY_NOTICES.md. |
 | `slack-gif-creator` | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator) (Apache-2.0, commit `c82f95b`) | Animated GIFs sized for Slack. Needs Pillow. |
 | `mcp-builder` | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/mcp-builder) (Apache-2.0, commit `c82f95b`) | Guide to building MCP servers. |
 | `grill-me` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) (MIT, commit `6634aff`) | `/grill-me` asks you hard questions about a plan to sharpen it. Uses `grilling`. |
@@ -110,7 +110,7 @@ already installed instead of the one `agent-browser install` downloads, set `AGE
 `raea` and `video-decompiler` need the `raea` engine (`curl -fsSL https://raea.io/install | sh`). Without a GPU, as in
 Claude Code cloud sessions, it renders on the CPU through Mesa's Vulkan driver (`apt-get install mesa-vulkan-drivers`).
 `raea` and `swipe-graph` have no licence file of their own, so their folders carry the raea repo's LICENSE
-(FSL-1.1-ALv2); raea's plugin manifest lists its skills as Apache-2.0. `video-decompiler`'s fonts, pictures and sounds
+(FSL-1.1-ALv2) and NOTICE; raea's plugin manifest lists its skills as Apache-2.0. `video-decompiler`'s fonts, pictures and sounds
 keep their own licences (see its NOTICE): the piano and string samples are CC BY 3.0 and need credit wherever a film
 made with them is published.
 
@@ -125,8 +125,9 @@ written before caveman 3.0.0. `gsap-scrolltrigger` has a typo in one example: `M
 
 `youtube-research`, `skill-autopilot`, `medical-learning-app` and `video-render-quality` were written for this repo and
 have no licence file. `youtube-research` searches with `yt-dlp`, run through `uvx` when it isn't installed.
-`bash plugin/build.sh` packs these four as the `my-skills` plugin, which Claude Code can save to a claude.ai account so
-they load in every session.
+The setup script of the Claude Code cloud environment installs them from this repo's `main` branch, so a change pushed
+here reaches every new cloud session. `bash plugin/build.sh` packs them as the `my-skills` plugin for claude.ai; an
+uploaded plugin did not reach cloud sessions when tested, so the setup script is what they rely on.
 
 Not copied here because their repos have no license file; get them from upstream:
 `ast-grep` ([ast-grep/agent-skill](https://github.com/ast-grep/agent-skill), needs `npm i -g @ast-grep/cli`), and
