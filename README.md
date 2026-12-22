@@ -5,17 +5,17 @@ Agent skills for Claude Code, stored in `.claude/skills/`.
 | Skill | Source | What it does |
 | --- | --- | --- |
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) (MIT, commit `fbf1a44`) | Finds and installs skills from [skills.sh](https://skills.sh/) with `npx skills`. |
-| `hyperframes` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes) (Apache-2.0, commit `78a0dea`) | Makes, edits and renders videos with HyperFrames (HTML rendered to video). |
-| `hyperframes-cli` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-cli) (Apache-2.0, commit `78a0dea`) | Runs the HyperFrames CLI: scaffold, check, preview, render and project history. |
-| `hyperframes-registry` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-registry) (Apache-2.0, commit `78a0dea`) | About 450 ready-made blocks: transitions, titles, captions, charts and effects. |
-| `media-use` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/media-use) (Apache-2.0, commit `78a0dea`) | Music, sound effects, voiceover, images, avatars and colour grading, with HeyGen or free tools. |
-| `figma` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/figma) (Apache-2.0, commit `78a0dea`) | Uses Figma designs, brand tokens and components in a HyperFrames video. |
-| `remotion-to-hyperframes` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/remotion-to-hyperframes) (Apache-2.0, commit `78a0dea`) | Ports Remotion, Lottie, Three.js and other animation work into HyperFrames. |
-| `reverse-any-video` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/reverse-any-video) (Apache-2.0, commit `78a0dea`) | Rebuilds an existing video as an editable HyperFrames project. |
-| `slideshow` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/slideshow) (Apache-2.0, commit `78a0dea`) | Live HyperFrames slideshows with presenter mode. |
-| `style-sampling` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/style-sampling) (Apache-2.0, commit `78a0dea`) | New episodes in one of five proven explainer styles. |
-| `agent-wrapped` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/community/agent-wrapped) (Apache-2.0, commit `78a0dea`) | Optional community skill: a personal Wrapped video from local agent history. |
-| `agent-browser` | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser) (Apache-2.0, commit `04a1760`) | Browser automation through the `agent-browser` CLI. Needs `npm i -g agent-browser`. |
+| `hyperframes` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes) (Apache-2.0, commit `c5637d3`) | Makes, edits and renders videos with HyperFrames (HTML rendered to video). |
+| `hyperframes-cli` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-cli) (Apache-2.0, commit `c5637d3`) | Runs the HyperFrames CLI: scaffold, check, preview, render and project history. |
+| `hyperframes-registry` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-registry) (Apache-2.0, commit `c5637d3`) | About 450 ready-made blocks: transitions, titles, captions, charts and effects. |
+| `media-use` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/media-use) (Apache-2.0, commit `c5637d3`) | Music, sound effects, voiceover, images, avatars and colour grading, with HeyGen or free tools. |
+| `figma` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/figma) (Apache-2.0, commit `c5637d3`) | Uses Figma designs, brand tokens and components in a HyperFrames video. |
+| `remotion-to-hyperframes` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/remotion-to-hyperframes) (Apache-2.0, commit `c5637d3`) | Ports Remotion, Lottie, Three.js and other animation work into HyperFrames. |
+| `reverse-any-video` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/reverse-any-video) (Apache-2.0, commit `c5637d3`) | Rebuilds an existing video as an editable HyperFrames project. |
+| `slideshow` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/slideshow) (Apache-2.0, commit `c5637d3`) | Live HyperFrames slideshows with presenter mode. |
+| `style-sampling` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/style-sampling) (Apache-2.0, commit `c5637d3`) | New episodes in one of five proven explainer styles. |
+| `agent-wrapped` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/community/agent-wrapped) (Apache-2.0, commit `c5637d3`) | Optional community skill: a personal Wrapped video from local agent history. |
+| `agent-browser` | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser) (Apache-2.0, commit `4afc37c`) | Browser automation through the `agent-browser` CLI. Needs `npm i -g agent-browser`. |
 | `find-docs` | [upstash/context7](https://github.com/upstash/context7/tree/main/skills/find-docs) (MIT, commit `4045419`) | Current docs and code examples for almost any library, through the Context7 CLI (`npx ctx7`). |
 | `source-driven-development` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/main/skills/source-driven-development) (MIT, commit `6d9652e`) | Checks the official docs before writing framework code, and cites them. |
 | `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn) (MIT, commit `b37b8de`) | Adds, customizes and fixes shadcn/ui components. Runs `npx shadcn@latest info --json` when it loads. |
@@ -27,12 +27,12 @@ Agent skills for Claude Code, stored in `.claude/skills/`.
 | `grill-me` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) (MIT, commit `6634aff`) | `/grill-me` asks you hard questions about a plan to sharpen it. Uses `grilling`. |
 | `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) (MIT, commit `6634aff`) | The questioning method behind `/grill-me`. |
 | `handoff` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) (MIT, commit `6634aff`) | `/handoff` writes a summary so a new session can pick up the work. |
-| `raea` | [shinyobjectz/raea](https://github.com/shinyobjectz/raea/tree/main/skills/raea) (FSL-1.1-ALv2, commit `829d42c`) | Video, motion graphics, games and 3D scenes written in React and TypeScript, rendered with the `raea` engine. |
-| `video-decompiler` | [shinyobjectz/raea](https://github.com/shinyobjectz/raea/tree/main/skills/video-decompiler) (MIT, commit `829d42c`) | Short product films (a launch, a demo, a brand film) made as raea code, from a brief or a film to follow. Needs `raea`. |
-| `swipe-graph` | [shinyobjectz/raea](https://github.com/shinyobjectz/raea/tree/main/skills/swipe-graph) (FSL-1.1-ALv2, commit `829d42c`) | Maps what a niche's TikTok, Reels, Shorts or Meta ad accounts post and which formats work. Uses raea's paid API. |
-| `bevy` | [shinyobjectz/raea](https://github.com/shinyobjectz/raea/tree/main/skills/bevy) (MIT, commit `829d42c`) | Bevy 0.20 game-engine work in Rust: ECS, rendering, shaders, physics and UI. By Chris Gliddon. |
-| `blender` | [shinyobjectz/raea](https://github.com/shinyobjectz/raea/tree/main/skills/blender) (MIT, commit `829d42c`) | Blender 5.2+ through Python: modelling, materials, rigging, animation and rendering. By EL4CTEO. |
-| `threejs` | [shinyobjectz/raea](https://github.com/shinyobjectz/raea/tree/main/skills/threejs) (Apache-2.0, commit `829d42c`) | Plain three.js scenes: setup, glTF loading, materials, lights and shadows, with fixes for common faults. |
+| `raea` | [shinyobjectz/raea](https://github.com/shinyobjectz/raea/tree/main/skills/raea) (FSL-1.1-ALv2, commit `dc6f1bb`) | Video, motion graphics, games and 3D scenes written in React and TypeScript, rendered with the `raea` engine. |
+| `video-decompiler` | [shinyobjectz/raea](https://github.com/shinyobjectz/raea/tree/main/skills/video-decompiler) (MIT, commit `dc6f1bb`) | Short product films (a launch, a demo, a brand film) made as raea code, from a brief or a film to follow. Needs `raea`. |
+| `swipe-graph` | [shinyobjectz/raea](https://github.com/shinyobjectz/raea/tree/main/skills/swipe-graph) (FSL-1.1-ALv2, commit `dc6f1bb`) | Maps what a niche's TikTok, Reels, Shorts or Meta ad accounts post and which formats work. Uses raea's paid API. |
+| `bevy` | [shinyobjectz/raea](https://github.com/shinyobjectz/raea/tree/main/skills/bevy) (MIT, commit `dc6f1bb`) | Bevy 0.20 game-engine work in Rust: ECS, rendering, shaders, physics and UI. By Chris Gliddon. |
+| `blender` | [shinyobjectz/raea](https://github.com/shinyobjectz/raea/tree/main/skills/blender) (MIT, commit `dc6f1bb`) | Blender 5.2+ through Python: modelling, materials, rigging, animation and rendering. By EL4CTEO. |
+| `threejs` | [shinyobjectz/raea](https://github.com/shinyobjectz/raea/tree/main/skills/threejs) (Apache-2.0, commit `dc6f1bb`) | Plain three.js scenes: setup, glTF loading, materials, lights and shadows, with fixes for common faults. |
 | `acestep` | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage/tree/main/.claude/skills/acestep) (AGPL-3.0, commit `4daa056`) | Music with ACE-Step 1.5: background tracks, vocals, covers and stems. Runs on RunPod through OpenMontage's code. |
 | `agents` | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage/tree/main/.claude/skills/agents) (MIT per its SKILL.md, commit `4daa056`) | Voice AI agents with ElevenLabs. Needs an ElevenLabs key. |
 | `ai-video-gen` | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage/tree/main/.claude/skills/ai-video-gen) (AGPL-3.0, commit `4daa056`) | AI video clips from text or a picture, through HeyGen, fal.ai or Gemini. Needs one of their keys. |
@@ -98,6 +98,8 @@ Agent skills for Claude Code, stored in `.claude/skills/`.
 
 Skills in `.claude/skills/` load automatically in Claude Code sessions opened in this repository.
 To use one in every project, copy its folder to `~/.claude/skills/`.
+Each commit listed is the version that was reviewed. The setup script of the Claude Code cloud environment installs
+each skill from the same commit, so to update one, review the upstream change, copy it here, and change the commit in both.
 
 `agent-browser` is a pointer to the `agent-browser` CLI and needs it installed. To use a browser that is
 already installed instead of the one `agent-browser install` downloads, set `AGENT_BROWSER_EXECUTABLE_PATH`.
