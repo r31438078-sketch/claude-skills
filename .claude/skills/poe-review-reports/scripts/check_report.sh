@@ -9,9 +9,17 @@ pdf=${1:?usage: bash check_report.sh REPORT.pdf [OUT_DIR]}
 out=${2:-$(dirname "$pdf")/render}
 n=$(pdfinfo "$pdf" | awk '/^Pages:/{print $2}')
 echo "pages: $n"
+# The non-blank lines of page $1, trimmed.
+lines() { pdftotext -layout -f "$1" -l "$1" "$pdf" - | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' | grep -v '^$' || true; }
+# A running header is the same first line on pages 2 and 3: skip it to find each page's first text.
+header=""
+if [ "$n" -ge 3 ]; then
+  h2=$(lines 2 | head -1); h3=$(lines 3 | head -1)
+  if [ -n "$h2" ] && [ "$h2" = "$h3" ]; then header=$h2; fi
+fi
 for i in $(seq 2 "$n"); do
-  # Line 1 of each page is the running header; the first line after it is the page's first text.
-  first=$(pdftotext -layout -f "$i" -l "$i" "$pdf" - | sed -n '2,6p' | grep -v '^[[:space:]]*$' | head -1 | sed 's/^ *//' || true)
+  if [ -n "$header" ]; then first=$(lines "$i" | { grep -vxF -- "$header" || true; } | head -1)
+  else first=$(lines "$i" | head -1); fi
   case "$first" in
     Source:*|Sources:*|Note:*|Notes:*) echo "page $i begins with a lone note: ${first:0:70}" ;;
   esac

@@ -44,7 +44,8 @@ bash $S/scripts/check_report.sh out/2026-01-15_Short-title_Office.pdf out/render
 It prints the page count, flags any page that begins with a lone `Source:` or `Note:` line,
 and writes contact sheets of eight pages each. Read every sheet: look for words split
 across lines in table headers, tables that run off a page, an executive summary longer
-than one page, and a signature cut off from its text. Then validate the DOCX with the
+than one page, and a signature cut off from its text. To look closer at one page, render it
+alone: `pdftoppm -r 100 -f 5 -l 5 -png report.pdf page`. Then validate the DOCX with the
 `docx` skill's `scripts/office/validate.py`. Send both files: DOCX to edit, PDF to send.
 
 ## Review exercise on WHO point-of-entry guidance
