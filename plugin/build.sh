@@ -8,7 +8,7 @@ if [ -e "$out" ]; then echo "already exists: $out" >&2; exit 1; fi
 mkdir -p "$out/.claude-plugin" "$out/skills"
 cp "$repo/plugin/plugin.json" "$out/.claude-plugin/plugin.json"
 for s in youtube-research skill-autopilot medical-learning-app video-render-quality capacity-building-kit \
-  presentations-and-reports credit-saver poe-review-reports; do
+  presentations-and-reports credit-saver poe-review-reports code-any-app; do
   cp -r "$repo/.claude/skills/$s" "$out/skills/$s"
 done
 echo "$out"

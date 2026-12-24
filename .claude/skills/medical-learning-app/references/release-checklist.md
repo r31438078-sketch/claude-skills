@@ -15,6 +15,7 @@ Report each line as passed, failed or not checked.
 - [ ] The question bank passes `nbme-item-writing` review and `item_flaws.py` warnings were handled.
 - [ ] Correct answers are spread across positions A-E.
 - [ ] Every option has an explanation.
+- [ ] Learning design checked against the feature checklist in `learning-science.md`; open items listed.
 
 ## Media and licences
 - [ ] Every asset is in the media manifest with licence and credit text.

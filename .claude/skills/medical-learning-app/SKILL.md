@@ -9,7 +9,9 @@ Accuracy beats volume. Every clinical statement traces to a source, and a
 qualified clinician signs it off before learners see it. Build the content
 pipeline first, then the app around it.
 
-The content model and release checklist are in `references/` next to this file.
+The content model, the release checklist and `learning-science.md` (what to
+build, ranked by evidence, with a feature checklist for auditing an app) are in
+`references/` next to this file.
 
 ## 1. Safety rules (always)
 
@@ -52,6 +54,15 @@ pointers to sources, not sources.
 - Tutor mode: use the `socratic-tutor` pattern (diagnostic, skill map 0-5,
   spaced review, strict mastery checks) for an in-app tutor or study sessions.
 - Give immediate feedback that explains why, and track mastery per objective.
+- Retrieval and spacing first: re-test missed and low-confidence questions on a
+  spaced schedule, add a mixed review across studied topics, and let learners
+  type key answers before seeing options. Add a sure/unsure/guessed rating to
+  every answer and show calibration.
+- Cases by learner stage: explain-the-findings for novices, compare-and-contrast
+  of look-alike diagnoses (cued deliberate reflection) for intermediates,
+  step-by-step cases for advanced learners. Details, evidence and sources:
+  `references/learning-science.md`.
+- Skip highlighting, summary and re-reading features: low utility.
 
 ## 4. Illustrations
 
