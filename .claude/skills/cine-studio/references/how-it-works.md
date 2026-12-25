@@ -91,8 +91,11 @@ out = c_layer + out (1 - a_layer). Cut-outs fade out as the camera comes within 
   pushes aim there unless `--target` says otherwise.
 - **Framing.** The first frame covers the output with the photo and centres on the subject where the
   photo allows. A subject too tall for the frame is framed so its point of attention sits about a third
-  of the way down, keeping the head in the picture. Moves that keep the subject in place solve the
-  look-at angles every frame.
+  of the way down, keeping the head in the picture. When the fit below has to frame much tighter (a
+  vertical shot from a landscape photo sees the photo's full height, so it starts centred), the framing
+  is chosen again for the tighter window if the point of attention would be leaving the picture (the
+  fit may then get up to a quarter tighter) or would sit close to its edge (only if that costs little).
+  Moves that keep the subject in place solve the look-at angles every frame.
 - **Staying inside the photo.** At quarter size and 9 times along the shot, the renderer measures how
   much of the frame would show beyond the photo's edge (for the background), or a cut-out's cut edge
   (alpha above 0.5 at the border). A binary search finds the smallest extra zoom (up to 2.4x) that

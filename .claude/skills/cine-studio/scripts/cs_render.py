@@ -71,29 +71,43 @@ class Shot:
         self.target_px = px
         self.P_target = s3.point_at(px[0], px[1])
         self.P_subject = s3.point_at(*s3.subject_px, z=s3.z_subject)
-        # ---- base framing: cover the output with the photo, centred on the subject where there is room; a subject
-        # too big for the frame keeps its point of attention (a face, a head) in the upper part of the picture
+        self.f_base = s3.f0 * max(W / s3.photo_box[2], H / s3.photo_box[3])
+        self.d_ref = float(np.linalg.norm(self.P_subject))
+        self.aim(1.0)
+        self.z_fit = 1.0
+        self.allow_border = bool(self.p.get('whip'))
+        if fit:
+            self.fit()
+
+    # ------------------------------------------------------------------------------------ base framing
+    def aim(self, z):
+        """Point the camera for a window z times tighter than the photo cover: centred on the subject where there is
+        room; a subject too big for the window keeps its point of attention (a face, a head) in the upper part."""
+        s3 = self.s3d
         pw, ph, ow, oh = s3.photo_box
-        self.f_base = s3.f0 * max(W / ow, H / oh)
-        vw, vh = W * s3.f0 / self.f_base, H * s3.f0 / self.f_base
+        vw, vh = self.W * s3.f0 / (self.f_base * z), self.H * s3.f0 / (self.f_base * z)
         (ax, ay), (sx, sy) = s3.attention_px, s3.subject_px
         box = s3.subject_box
         cx = ax if box and box[2] > 0.8 * vw else sx
         cy = min(sy, ay + 0.14 * vh)
         fx = np.clip(cx, pw + vw / 2, pw + ow - vw / 2) if ow > vw + 1 else pw + ow / 2
         fy = np.clip(cy, ph + vh / 2, ph + oh - vh / 2) if oh > vh + 1 else ph + oh / 2
+        self.aim_at = (float(fx), float(fy), z)
         self.P_frame = s3.point_at(fx, fy, z=s3.z_subject)
         self.yaw0, self.pitch0 = cs_camera.look_angles(np.zeros(3), self.P_frame)
         self.R0 = cs_camera.rot_from(self.yaw0, self.pitch0, 0)
-        self.d_ref = float(np.linalg.norm(self.P_subject))
         q = self.R0.T @ self.P_subject
         self.off_subject = (float(q[0] / q[2]), float(q[1] / q[2]))
         q = self.R0.T @ self.P_target
         self.off_target = (float(q[0] / q[2]), float(q[1] / q[2]))
-        self.z_fit = 1.0
-        self.allow_border = bool(self.p.get('whip'))
-        if fit:
-            self.fit()
+
+    def attention_in_window(self, z):
+        """Where the point of attention sits in the resting window at z (0-1 across, 0-1 down)."""
+        s3 = self.s3d
+        fx, fy, _ = self.aim_at
+        vw, vh = self.W * s3.f0 / (self.f_base * z), self.H * s3.f0 / (self.f_base * z)
+        ax, ay = s3.attention_px
+        return (ax - fx) / vw + 0.5, (ay - fy) / vh + 0.5
 
     # ------------------------------------------------------------------------------------ camera at time t
     def tracks_at(self, t):
@@ -205,6 +219,31 @@ class Shot:
             z = 2.4
             self.log('  the move needs more picture than the photo has; some edge is repeated (try --outpaint 0.12)')
         self.z_fit = z
+        # Framing chosen for the full window can leave a face or head out of a window made much tighter: a vertical
+        # shot from a landscape photo sees the photo's full height, so it is centred, and the fit then zooms round
+        # that centre. Aim again for the tighter window when the point of attention is leaving the picture (the fit
+        # may then get up to a quarter tighter) or sits close to its edge (only if it costs little), then find the
+        # fit again; keep the last framing that shows no edge, or the first one.
+        z0, good = self.z_fit, (self.aim_at, self.z_fit)
+        rx, ry = self.attention_in_window(z0)
+        out = not (0.05 <= rx <= 0.95 and 0.05 <= ry <= 0.92)
+        near = not (0.1 <= rx <= 0.9 and 0.1 <= ry <= 0.85)
+        if z0 > 1.02 and (out or near):
+            cap = z0 * (1.25 if out else 1.08) + 0.05
+            for _ in range(3):
+                self.aim(self.z_fit)
+                z2 = self.needed_fit()
+                if z2 is None or z2 > cap:
+                    break
+                good = (self.aim_at, z2)
+                settled = abs(z2 - self.z_fit) < 0.02
+                self.z_fit = z2
+                rx, ry = self.attention_in_window(z2)
+                if settled or (0.1 <= rx <= 0.9 and 0.1 <= ry <= 0.85):
+                    break
+        if (self.aim_at, self.z_fit) != good:
+            self.aim(good[0][2])
+            self.z_fit = good[1]
         if self.k < k0 * 0.999:
             self.log(f'  move scaled to {self.k / k0:.0%} so it fits the photo (use --outpaint for the full move)')
         if self.z_fit > 1.02:
