@@ -11,4 +11,5 @@ for s in youtube-research skill-autopilot medical-learning-app video-render-qual
   presentations-and-reports credit-saver poe-review-reports code-any-app cine-studio; do
   cp -r "$repo/.claude/skills/$s" "$out/skills/$s"
 done
+find "$out" -name __pycache__ -type d -prune -exec rm -rf {} +   # Python caches from running the scripts
 echo "$out"
