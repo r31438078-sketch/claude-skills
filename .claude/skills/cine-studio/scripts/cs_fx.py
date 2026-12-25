@@ -133,7 +133,8 @@ def stylize(img, kind):
         return (sk[..., None] * paper).astype(np.float32)
     if kind == 'comic':
         sm = cv2.bilateralFilter(bgr, 9, 60, 9)
-        sm = (sm // 40) * 40 + 20
+        # flat colour: 7 levels per channel, white stays white (integer maths on uint8 wrapped 255 round to 4)
+        sm = (np.round(sm.astype(np.float32) * (6 / 255.0)) * (255.0 / 6)).astype(np.uint8)
         g = cv2.medianBlur(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY), 7)
         edges = cv2.adaptiveThreshold(g, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY, 9, 4)
         out = cv2.bitwise_and(sm, sm, mask=edges)
