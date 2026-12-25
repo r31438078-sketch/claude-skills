@@ -18,6 +18,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -341,7 +342,8 @@ def cmd_selftest(a):
     import cv2
     import cs_render
     import cs_prompt
-    out = os.path.abspath(a.out or 'cine-studio-selftest')
+    # a temporary folder unless --out names one: run from inside a project or the skill, it must not leave clips there
+    out = os.path.abspath(a.out) if a.out else tempfile.mkdtemp(prefix='cine-studio-selftest-')
     os.makedirs(out, exist_ok=True)
     scene = synthetic_scene()
     results = []
@@ -441,7 +443,7 @@ def main():
     p = sub.add_parser('doctor'); p.set_defaults(f=cmd_doctor)
     p = sub.add_parser('docs'); p.set_defaults(f=cmd_docs)
     p = sub.add_parser('fetch-models'); p.set_defaults(f=cmd_fetch)
-    p = sub.add_parser('selftest'); p.add_argument('--out'); p.set_defaults(f=cmd_selftest)
+    p = sub.add_parser('selftest'); p.add_argument('--out', help='folder for the test clips (default: a new temporary folder)'); p.set_defaults(f=cmd_selftest)
     a = ap.parse_args()
     try:
         a.f(a)
