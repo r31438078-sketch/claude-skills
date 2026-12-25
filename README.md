@@ -104,6 +104,7 @@ Agent skills for Claude Code, stored in `.claude/skills/`.
 | `credit-saver` | Written for this repo | The same or better results for fewer Claude tokens and fewer paid credits: quote first, draft cheaply, free local tools first, reuse, a lean context. |
 | `poe-review-reports` | Written for this repo | Formal government-style reports as Word and PDF from one Markdown file (letterhead, contents with page numbers, sourced tables with status colours, signature, annexes), and the workflow for reviews of WHO point-of-entry guidance, from individual reviews to the Head of Office's consolidated report. |
 | `code-any-app` | Written for this repo | Builds or fixes any kind of app in any mainstream language (web, phone, desktop, back end, command line, data and ML, games, extensions, AI features): picks the stack, checks current versions and official docs, reuses open-source code within its licence, and proves the work builds, passes tests and runs. Includes a script that prints current versions from npm, PyPI, endoflife.date, Flutter and go.dev. |
+| `cine-studio` | Written for this repo | Turns one photo into a cinematic camera shot on the CPU, free: 68 named moves (dolly, crash zoom, dolly zoom, crane, orbit, bullet time, FPV, rack focus, handheld), 26 colour looks and 34 effects, with real parallax from depth and cut-out layers, and reels with transitions and music. Also writes each move as camera wording for AI video models (Hailuo, Kling, LTX, Wan LoRAs, Veo, Seedance, Nova). Its open models (about 490 MB) download on first use. |
 
 Skills in `.claude/skills/` load automatically in Claude Code sessions opened in this repository.
 To use one in every project, copy its folder to `~/.claude/skills/`.
@@ -132,10 +133,10 @@ Many need paid API keys, and seven (`ai-video-gen`, `avatar-video`, `create-vide
 `caveman` and `ultracave` carry caveman's LICENSE (Apache-2.0) and NOTICE, and its LICENSE-MIT, which covers parts
 written before caveman 3.0.0. `gsap-scrolltrigger` has a typo in one example: `Max.max` should be `Math.max`.
 
-The nine skills marked "Written for this repo" have no licence file. `youtube-research` searches with `yt-dlp`, run
+The ten skills marked "Written for this repo" have no licence file. `youtube-research` searches with `yt-dlp`, run
 through `uvx` when it isn't installed. `capacity-building-kit`'s `prepost.py` draws its chart with matplotlib, and
 `presentations-and-reports`' `render_pages.sh` needs LibreOffice and Poppler's `pdftoppm`. `poe-review-reports` needs Node.js
-with the `docx` package, LibreOffice and Poppler, and `python-pptx` to read decks. `code-any-app`'s `versions.py` needs only Python's standard library and network access.
+with the `docx` package, LibreOffice and Poppler, and `python-pptx` to read decks. `code-any-app`'s `versions.py` needs only Python's standard library and network access. `cine-studio` needs Python with NumPy, OpenCV, ONNX Runtime and Pillow, and ffmpeg; its model files (Apache-2.0 and MIT) are downloaded with checksums to `~/.cache/cine-studio`, not stored here.
 The setup script of the Claude Code cloud environment installs them from this repo's `main` branch, so a change pushed
 here reaches every new cloud session. `bash plugin/build.sh` packs them as the `my-skills` plugin for claude.ai; an
 uploaded plugin did not reach cloud sessions when tested, so the setup script is what they rely on.

@@ -1,0 +1,14 @@
+{
+  "size": "16:9",
+  "fps": 30,
+  "look": "film_warm",
+  "transition": "crossfade",
+  "transition_seconds": 0.5,
+  "music": "music.mp3",
+  "shots": [
+    {"photo": "photos/opening.jpg", "preset": "breathe", "dur": 4, "fx": ["dust_motes", "leaks_soft"]},
+    {"photo": "photos/portrait.jpg", "preset": "face_punch", "dur": 4, "transition": "whip"},
+    {"photo": "photos/group.jpg", "preset": "arc_right", "dur": 5},
+    {"photo": "photos/place.jpg", "preset": "aerial_pullback", "dur": 5, "look": "golden_hour"}
+  ]
+}
