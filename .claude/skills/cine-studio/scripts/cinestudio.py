@@ -280,24 +280,30 @@ def cmd_prompt(a):
             print('  note:', n)
 
 
+PIP_NAME = {'numpy': 'numpy', 'cv2': 'opencv-python-headless', 'onnxruntime': 'onnxruntime', 'PIL': 'pillow'}
+
+
 def cmd_doctor(a):
-    ok = True
+    pip, apt = [], []
     for mod in ('numpy', 'cv2', 'onnxruntime', 'PIL'):
         try:
             m = __import__(mod)
             print(f'  ok   {mod} {getattr(m, "__version__", "")}')
         except Exception as e:  # noqa: BLE001
-            ok = ok and mod == 'PIL'
+            pip.append(PIP_NAME[mod])
             print(f'  MISSING {mod}: {e}')
     for tool in ('ffmpeg', 'ffprobe'):
         print(f'  {"ok  " if shutil.which(tool) else "MISSING"} {tool}')
-        ok = ok and bool(shutil.which(tool))
+        if not shutil.which(tool) and 'ffmpeg' not in apt:
+            apt.append('ffmpeg')
+    ok = not pip and not apt
     import cs_models
     for name, state, size, licence, source in cs_models.status():
         print(f'  {"ok  " if state == "ready" else "later"} model {name}: {state}, {size}, {licence}')
     du = shutil.disk_usage(os.path.expanduser('~'))
     print(f'  disk free {du.free / 1e9:.1f} GB, CPUs {os.cpu_count()}, cache {CACHE}')
-    print('ready' if ok else 'install what is missing: pip install numpy opencv-python-headless onnxruntime; apt-get install ffmpeg')
+    fixes = ([f"python3 -m pip install {' '.join(pip)}"] if pip else []) + ([f"apt-get install -y {' '.join(apt)}"] if apt else [])
+    print('ready' if ok else 'install what is missing: ' + '; '.join(fixes))
 
 
 def cmd_fetch(a):
@@ -437,7 +443,12 @@ def main():
     p = sub.add_parser('fetch-models'); p.set_defaults(f=cmd_fetch)
     p = sub.add_parser('selftest'); p.add_argument('--out'); p.set_defaults(f=cmd_selftest)
     a = ap.parse_args()
-    a.f(a)
+    try:
+        a.f(a)
+    except ModuleNotFoundError as e:
+        if e.name not in PIP_NAME:
+            raise
+        sys.exit(f"cine-studio needs {e.name}, which is not installed: python3 -m pip install {PIP_NAME[e.name]}")
 
 
 if __name__ == '__main__':

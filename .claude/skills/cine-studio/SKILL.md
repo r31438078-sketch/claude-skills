@@ -19,6 +19,7 @@ for a generative model, and ask before anything that costs credits.
 ```bash
 CS=~/.claude/skills/cine-studio/scripts/cinestudio.py     # wherever this skill is installed
 python3 $CS doctor                         # models ready? first use downloads about 490 MB of models to ~/.cache/cine-studio
+python3 -m pip install opencv-python-headless   # only if doctor says OpenCV (cv2) is missing
 python3 $CS suggest photo.jpg              # moves that suit this photo, with the reason
 python3 $CS render photo.jpg --preset dolly_in --look cinematic --fx dust_motes --size 16:9 --out shot.mp4
 python3 $CS render photo.jpg --preset arc_right --quality draft --out try.mp4       # quick half-size preview
