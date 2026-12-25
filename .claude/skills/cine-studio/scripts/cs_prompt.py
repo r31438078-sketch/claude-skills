@@ -52,6 +52,8 @@ WAN_LORAS = {
     'Robot-Face-Reveal': 'r8b8t1c robotic face reveal',
 }
 WAN_EXTRA = {'eyes_in': 'Eye-Close-Up', 'fisheye_push': 'Tiny-Planet-Fisheye'}
+# LoRAs trained on Wan 2.1 text-to-video 14B (their model cards); the rest on image-to-video 14B 480p
+WAN_T2V = {'Eye-Close-Up', 'Tiny-Planet-Fisheye', 'Ultra-Wide', 'Vintage-VHS', 'Film-Noir'}
 
 # The nearest motion preset by name in Higgsfield's app, for people who use both (names as listed on its site).
 HIGGSFIELD = {
@@ -165,10 +167,14 @@ def compile_prompt(preset, model='generic', subject=None, action=None, scene=Non
         trig = WAN_LORAS.get(lora) if lora else None
         if trig:
             params['lora'] = 'Remade-AI/' + lora
-            params['base_model'] = 'Wan-AI/Wan2.1-I2V-14B-480P' if lora not in ('Eye-Close-Up', 'Tiny-Planet-Fisheye') else 'Wan-AI/Wan2.1-T2V-14B'
+            params['base_model'] = 'Wan-AI/Wan2.1-T2V-14B' if lora in WAN_T2V else 'Wan-AI/Wan2.1-I2V-14B-480P'
             lead = trig + (' the subject' if trig.endswith(' around') else '')
-            prompt = _sentence(lead, what, cam, style_s)
-            notes.append('Start the prompt with the trigger phrase, and repeat it where the move happens.')
+            # the trigger phrase is typed exactly as trained: no capital letter added
+            prompt = lead + ('' if lead.endswith(('.', '!', '?')) else '.') + ' ' + _sentence(what, cam, style_s)
+            notes.append('Start the prompt with the trigger phrase, exactly as written, and repeat it where the move happens.')
+            if lora in WAN_T2V:
+                notes.append('This LoRA was trained on Wan 2.1 text-to-video: it makes the clip from the words, '
+                             'not from a photo.')
         else:
             prompt = _sentence(what, cam, style_s)
     elif model == 'veo':
@@ -183,9 +189,11 @@ def compile_prompt(preset, model='generic', subject=None, action=None, scene=Non
         notes.append('Nova Reel reads camera keywords best at the start or end of the prompt; here they lead.')
     elif model == 'higgsfield':
         params['motion'] = HIGGSFIELD.get(pid)
-        prompt = _sentence(what, style_s)
-        if not params['motion']:
-            notes.append('No Higgsfield motion preset matches this move by name.')
+        if params['motion']:
+            prompt = _sentence(what, style_s)
+        else:
+            prompt = _sentence(what, cam, style_s)
+            notes.append('No Higgsfield motion preset matches this move by name; the move is described in words.')
     else:
         model = 'generic'
         prompt = _sentence(what, cam, style_s)
