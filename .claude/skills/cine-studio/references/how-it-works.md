@@ -144,7 +144,7 @@ with `gallery` to check it.
 
 ## Performance
 
-Measured on 4 CPU cores: at 960x540 most moves take 0.13-0.5 s a frame; at 1920x1080, 0.5-1.75 s a
-frame, so a 5-second shot at 30 fps takes 1¼ to 4½ minutes. Fast moves cost most, because motion blur
+Measured on 4 CPU cores: at 960x540 most moves take 0.13-0.5 s a frame; at 1920x1080, 0.5-2.2 s a
+frame, so a 5-second shot at 30 fps takes 1¼ to 5½ minutes. Fast moves cost most, because motion blur
 needs more sub-frames. Analysing a photo at 2048 px takes 30-90 s once and is cached; memory peaks at
 about 3 GB.

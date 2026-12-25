@@ -132,7 +132,7 @@ Syntax and sources: `references/model-prompting.md`.
 - A camera move reveals a little of what the photo hides. Those areas are filled in by a model
   (LaMa); big orbits and fly-throughs show more filled area. Keep orbits small or use `--outpaint`.
 - Hair, fur, glass, smoke and thin railings can show soft halos at the cut-out's edge.
-- CPU only. On 4 cores a 5-second 1080p shot took 1¼ to 4½ minutes (fast moves with motion blur take
+- CPU only. On 4 cores a 5-second 1080p shot took 1¼ to 5½ minutes (fast moves with motion blur take
   longest), plus about a minute the first time a photo is analysed, with up to about 3 GB of memory.
   `--quality draft` previews at half size, about 3-4 times faster.
 
